@@ -35,11 +35,12 @@ impl Todos {
     fn get_all(&self) -> &[Todo] {
         &self.todos
     }
-    fn complete(&mut self, index: usize) {
+    fn complete(&mut self, index: usize) -> Result<(), &str> {
         if let Some(todo) = self.todos.get_mut(index) {
             todo.set_complete();
+            Ok(())
         } else {
-            println!("Нету todo с номером {}", index);
+            Err("Задача с таким номером не найдена")
         }
     }
 }
@@ -53,6 +54,9 @@ fn main() {
     todos.add_todo(String::from("Купить молоко"));
     todos.add_todo(String::from("Сходить в магазин"));
     println!("Список todo: {:?}", todos.get_all());
-    todos.complete(1);
+    match todos.complete(5) {
+        Ok(()) => println!("Задача выполнена"),
+        Err(message) => println!("Ошибка: {}", message),
+    }
     println!("Список todo: {:?}", todos.get_all());
 }
